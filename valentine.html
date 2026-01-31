@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for You ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 50%, #8b008b 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(199, 21, 133, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 20;
+            position: relative;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .message {
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: slideUp 0.8s ease-out 2s both;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .yes-btn:hover {
+            background: #ff5252;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .no-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .no-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0.95);
+        }
+
+        .flower {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .flower-rose {
+            animation: bloom 2s ease-out forwards;
+        }
+
+        .flower-tulip {
+            animation: bloom 2.5s ease-out forwards;
+        }
+
+        .flower-daisy {
+            animation: bloom 2s ease-out 0.3s forwards;
+        }
+
+        .celebration-text {
+            position: fixed;
+            font-size: 1.5em;
+            font-weight: bold;
+            pointer-events: none;
+            animation: float-up 3s ease-out forwards;
+        }
+
+        .petal-pink {
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+        }
+
+        .petal-red {
+            background: radial-gradient(circle, #ff0000, #cc0000);
+        }
+
+        .petal-purple {
+            background: radial-gradient(circle, #da70d6, #ba55d3);
+        }
+
+        .petal-darkred {
+            background: radial-gradient(circle, #dc143c, #8b0000);
+        }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-up {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-100px) scale(0);
+            }
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 100;
+            text-align: center;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .success-message h2 {
+            color: #ff6b6b;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartBeat 0.6s ease-in-out infinite;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hi Stacy! 💕</h1>
+        <p class="message">Will you be my Valentine?</p>
+        <div class="button-group">
+            <button class="yes-btn" onclick="handleYes()">YES! ❤️</button>
+            <button class="no-btn" onclick="handleNo()">Not Sure</button>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        <h2>You're Amazing! <span class="heart">❤️</span></h2>
+        <p>I'm so happy you said yes!</p>
+        <p>Can't wait to celebrate with you! 🌹</p>
+    </div>
+
+    <script>
+        function createFlower(x, y) {
+            const flowerTypes = ['rose', 'tulip', 'daisy'];
+            const flowerType = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+            
+            const flower = document.createElement('div');
+            flower.className = `flower flower-${flowerType}`;
+            flower.style.left = x + 'px';
+            flower.style.top = y + 'px';
+
+            let petals = 6;
+            let petalSize = 20;
+            
+            if (flowerType === 'rose') {
+                petals = 8;
+                petalSize = 18;
+            } else if (flowerType === 'tulip') {
+                petals = 5;
+                petalSize = 22;
+            } else if (flowerType === 'daisy') {
+                petals = 12;
+                petalSize = 15;
+            }
+
+            const petalColors = ['petal-pink', 'petal-red', 'petal-purple', 'petal-darkred', 'petal-pink'];
+            
+            for (let i = 0; i < petals; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal ' + petalColors[i % petalColors.length];
+                const angle = (i / petals) * Math.PI * 2;
+                const distance = flowerType === 'daisy' ? 18 : 15;
+                petal.style.width = petalSize + 'px';
+                petal.style.height = petalSize + 'px';
+                petal.style.left = Math.cos(angle) * distance + 'px';
+                petal.style.top = Math.sin(angle) * distance + 'px';
+                
+                // Center circle
+                const center = document.createElement('div');
+                center.style.position = 'absolute';
+                center.style.width = '8px';
+                center.style.height = '8px';
+                center.style.background = '#ffd700';
+                center.style.borderRadius = '50%';
+                center.style.left = '50%';
+                center.style.top = '50%';
+                center.style.transform = 'translate(-50%, -50%)';
+                center.style.zIndex = '10';
+                
+                flower.appendChild(petal);
+            }
+
+            // Add flower center
+            const flowerCenter = document.createElement('div');
+            flowerCenter.style.position = 'absolute';
+            flowerCenter.style.width = '10px';
+            flowerCenter.style.height = '10px';
+            flowerCenter.style.background = '#ffd700';
+            flowerCenter.style.borderRadius = '50%';
+            flowerCenter.style.left = '50%';
+            flowerCenter.style.top = '50%';
+            flowerCenter.style.transform = 'translate(-50%, -50%)';
+            flowerCenter.style.zIndex = '11';
+            flowerCenter.style.boxShadow = 'inset 0 -1px 3px rgba(0,0,0,0.3)';
+            flower.appendChild(flowerCenter);
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => flower.remove(), 3000);
+        }
+
+        function createCelebrationText(x, y, text) {
+            const element = document.createElement('div');
+            element.className = 'celebration-text';
+            element.textContent = text;
+            element.style.left = x + 'px';
+            element.style.top = y + 'px';
+            const colors = ['#ff69b4', '#ff1493', '#dc143c', '#da70d6', '#8b0000'];
+            element.style.color = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(element);
+
+            setTimeout(() => element.remove(), 3000);
+        }
+
+        function handleYes() {
+            // Hide buttons and show success message
+            document.querySelector('.button-group').style.display = 'none';
+            document.querySelector('.message').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+
+            // Create flowers and text across the screen
+            const messages = ['💕', '🌹', '✨', '💐', '🎉', '😍', '🌺', '🌸'];
+            
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFlower(x, y);
+                    
+                    if (i % 4 === 0) {
+                        const msg = messages[Math.floor(Math.random() * messages.length)];
+                        createCelebrationText(x, y, msg);
+                    }
+                }, i * 80);
+            }
+
+            // Continue creating flowers
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createFlower(x, y);
+            }, 400);
+        }
+
+        function handleNo() {
+            alert("Are you sure? Think about it! 😊");
+        }
+
+        // Create initial ambient flowers
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.3;
+                    createFlower(x, y);
+                }, i * 1200);
+            }
+        });
+    </script>
+</body>
+</html>
